@@ -76,6 +76,7 @@ h1{{font-size:clamp(38px,6.6vw,76px);font-weight:800;max-width:14ch}}
 .n rect{{fill:#fff;stroke:#7d9c95;stroke-width:1.5}} .n text{{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}} .n .s{{font-size:13.5px;font-weight:400;fill:var(--soft)}}
 .np rect{{fill:var(--deep);stroke:var(--deep)}} .np text{{fill:#fff}} .np .s{{fill:#c3d6d1}} .nf rect{{fill:var(--sticker);stroke:#caa200}} .nf .s{{fill:var(--ink)}}
 .map [data-r]{{transition:opacity .25s}} .off{{opacity:.13}} .hint{{display:none;font-size:14px;color:var(--soft);margin-top:8px}}
+nav .go{{background:var(--sticker);color:var(--ink);font-weight:700;opacity:1;padding:8px 15px;border-radius:6px;white-space:nowrap}} nav .go:hover{{background:#ffe07a}} nav div{{align-items:center}}
 /* The way of one lot: what is left gets smaller at every stop */
 .lot{{margin-top:64px}}
 .lot>p{{color:#c3d6d1;font-size:15px;margin-bottom:14px}}
@@ -123,11 +124,11 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 </head>
 <body>
 <header class="top"><div class="w">
-<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a href="#seats">Waitlist</a></div></nav>
+<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a class="go" href="#waitlist">Waitlist</a></div></nav>
 <div class="hero">
 <h1>Sell it before it expires.</h1>
 <p class="lead">Surplus helps food suppliers find short-dated stock early, offer it to the right buyers, and donate what is left.</p>
-<a class="cta" href="#seats">Join the waitlist</a>
+<a class="cta" href="#waitlist">Join the waitlist</a>
 <p class="soon">Become one of our first users.</p>
 <div class="lot"><p>An example: how 200 cases of pasta sauce find a home</p>
 <ol class="stops">
@@ -165,7 +166,7 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 <li><b>An assistant that asks first</b><span>It suggests, and a person confirms before an offer goes out.</span></li>
 </ul></div></div></section>
 <section id="uses"><div class="w"><h2>When suppliers need it</h2><dl>{cases}</dl></div></section>
-<section class="end" id="seats"><div class="w"><h2>Become one of our first users</h2>
+<section class="end" id="waitlist"><div class="w"><h2>Become one of our first users</h2>
 <p class="big">The platform is still being built, so the first users have a real say in it.</p>
 <div class="seats"><div><h3>For suppliers</h3><strong>3 first places</strong>
 <ul><li>We import your first stock list together with you</li><li>You tell us what is missing, and it shapes what we build next</li><li>You talk directly to the people who build it</li></ul>
