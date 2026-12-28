@@ -72,6 +72,7 @@ h1{{font-size:clamp(38px,6.6vw,76px);font-weight:800;max-width:14ch}}
 .n rect{{fill:#fff;stroke:#7d9c95;stroke-width:1.5}} .n text{{font-size:16px;font-weight:700;text-anchor:middle;fill:var(--ink)}} .n .s{{font-size:13.5px;font-weight:400;fill:var(--soft)}}
 .np rect{{fill:var(--deep);stroke:var(--deep)}} .np text{{fill:#fff}} .np .s{{fill:#c3d6d1}} .nf rect{{fill:var(--sticker);stroke:#caa200}} .nf .s{{fill:var(--ink)}}
 .map [data-r]{{transition:opacity .25s}} .off{{opacity:.13}} .hint{{display:none;font-size:14px;color:var(--soft);margin-top:8px}}
+nav .go{{background:var(--sticker);color:var(--ink);font-weight:700;opacity:1;padding:8px 15px;border-radius:6px;white-space:nowrap}} nav .go:hover{{background:#ffe07a}} nav div{{align-items:center}}
 /* The way of one lot: what is left gets smaller at every stop */
 .lot{{margin-top:64px}}
 .lot>p{{color:#c3d6d1;font-size:15px;margin-bottom:14px}}
@@ -110,13 +111,13 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
  .stops li:not(:last-child):after{{content:"↓";right:auto;left:0;top:auto;bottom:-33px}}
  .two,dl{{grid-template-columns:1fr;gap:36px}} dl{{gap:0}} section{{padding:60px 0}} .hero{{padding:36px 0 60px}}
 }}
-@media(max-width:520px){{nav div{{gap:16px;font-size:14px}} nav div a:first-child{{display:none}} .flow li{{grid-template-columns:minmax(0,1fr);}} .ui{{grid-row:auto}} .flow h4{{margin-top:12px}}}}
+@media(max-width:520px){{nav div{{gap:16px;font-size:14px}} nav div a:first-child,nav div a:nth-child(3){{display:none}} .flow li{{grid-template-columns:minmax(0,1fr);}} .ui{{grid-row:auto}} .flow h4{{margin-top:12px}}}}
 @media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}} .map [data-r]{{transition:none}}}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a></div></nav>
+<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a class="go" href="#waitlist">Waitlist</a></div></nav>
 <div class="hero">
 <h1>Sell it before it expires.</h1>
 <p class="lead">Surplus helps food suppliers find short-dated stock early, offer it to the right buyers, and donate what is left.</p>
@@ -157,7 +158,7 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 <li><b>An assistant that asks first</b><span>It suggests, and a person confirms before an offer goes out.</span></li>
 </ul></div></div></section>
 <section id="uses"><div class="w"><h2>When suppliers need it</h2><dl>{cases}</dl></div></section>
-<section class="end"><div class="w"><h2>Become one of our first users</h2><p>We start with food suppliers and buyers in the US, and with dry, packaged food. The waitlist opens here soon.</p></div></section>
+<section class="end" id="waitlist"><div class="w"><h2>Become one of our first users</h2><p>We start with food suppliers and buyers in the US, and with dry, packaged food. The waitlist opens here soon.</p></div></section>
 </main>
 <footer><div class="w">Surplus is a working title.</div></footer>
 <script>
