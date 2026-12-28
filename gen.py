@@ -1,7 +1,7 @@
 # Writes index.html. Change the texts here, then run: python3 gen.py
 from diagram import svg
 # The address of the sign-up form. The buttons work when it is filled in
-FORM=''
+FORM='https://docs.google.com/forms/d/e/1FAIpQLSc_aATyWKbcp5G8OXLkVKbUOmMDiLH1RcJ4Pg_RK9j92mnHIg/viewform'
 def seat(label):
     return f'<a class="cta" href="{FORM}">{label}</a>' if FORM else f'<span class="cta wait">{label}</span>'
 def flow(steps):
