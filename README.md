@@ -4,7 +4,7 @@
 
 Surplus is a B2B platform that helps food suppliers find stock that expires soon, offer it to the right buyers, and donate what is left.
 
-👉 **[See the page](https://debashishere.github.io/surplus/)**
+## 👉 [Visit now: debashishere.github.io/surplus](https://debashishere.github.io/surplus/)
 
 > In development. A small first beta with US food suppliers is in preparation. "Surplus" is a working title.
 
