@@ -178,6 +178,13 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 </main>
 <footer><div class="w">Surplus is a working title.</div></footer>
 <script>
+// A refresh starts at the top: the address keeps no #section, and the old position is not restored
+addEventListener('hashchange',()=>history.replaceState(null,'',location.pathname+location.search))
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){{
+  history.scrollRestoration='manual'
+  scrollTo({{top:0,behavior:'instant'}})
+  addEventListener('pagehide',()=>history.scrollRestoration='auto')
+}}
 const buttons=document.querySelectorAll('.pick button')
 buttons.forEach(b=>b.onclick=()=>{{
   buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
