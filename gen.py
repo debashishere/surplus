@@ -123,12 +123,12 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 </head>
 <body>
 <header class="top"><div class="w">
-<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a href="#seats">Book a seat</a></div></nav>
+<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a href="#seats">Waitlist</a></div></nav>
 <div class="hero">
 <h1>Sell it before it expires.</h1>
 <p class="lead">Surplus helps food suppliers find short-dated stock early, offer it to the right buyers, and donate what is left.</p>
-<a class="cta" href="#seats">Book your seat</a>
-<p class="soon">In development. First beta with US food suppliers in preparation.</p>
+<a class="cta" href="#seats">Join the waitlist</a>
+<p class="soon">Become one of our first users.</p>
 <div class="lot"><p>An example: how 200 cases of pasta sauce find a home</p>
 <ol class="stops">
 <li><small>35 days left</small><strong>200</strong><span class="bar"><i style="--v:100%"></i></span><span>cases in the warehouse</span></li>
@@ -165,14 +165,14 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 <li><b>An assistant that asks first</b><span>It suggests, and a person confirms before an offer goes out.</span></li>
 </ul></div></div></section>
 <section id="uses"><div class="w"><h2>When suppliers need it</h2><dl>{cases}</dl></div></section>
-<section class="end" id="seats"><div class="w"><h2>Book your seat in the first beta</h2>
-<p class="big">The product is still being built, so the first partners have a real say in it.</p>
-<div class="seats"><div><h3>For suppliers</h3><strong>Up to 3 seats</strong>
+<section class="end" id="seats"><div class="w"><h2>Become one of our first users</h2>
+<p class="big">The platform is still being built, so the first users have a real say in it.</p>
+<div class="seats"><div><h3>For suppliers</h3><strong>3 first places</strong>
 <ul><li>We import your first stock list together with you</li><li>You tell us what is missing, and it shapes what we build next</li><li>You talk directly to the people who build it</li></ul>
-<p class="fit">For US suppliers of dry, packaged food.</p>{seat("Book a supplier seat")}</div>
-<div><h3>For buyers</h3><strong>Open list</strong>
+<p class="fit">For US suppliers of dry, packaged food.</p>{seat("Join as a supplier")}</div>
+<div><h3>For buyers</h3><strong>Open waitlist</strong>
 <ul><li>Tell us which food you buy, how much, and where</li><li>We write to you when lots like that become available</li><li>Joining the list doesn't oblige you to buy</li></ul>
-<p class="fit">For US retailers, wholesalers and discount stores.</p>{seat("Join the buyer list")}</div></div>
+<p class="fit">For US retailers, wholesalers and discount stores.</p>{seat("Join as a buyer")}</div></div>
 <p>No payment now. We will contact you before anything starts.</p></div></section>
 </main>
 <footer><div class="w">Surplus is a working title.</div></footer>
