@@ -1,5 +1,9 @@
 # Writes index.html. Change the texts here, then run: python3 gen.py
 from diagram import svg
+# The address of the sign-up form. The buttons work when it is filled in
+FORM=''
+def seat(label):
+    return f'<a class="cta" href="{FORM}">{label}</a>' if FORM else f'<span class="cta wait">{label}</span>'
 def flow(steps):
     return '<ol class="flow" style="--n:%d">'%len(steps)+''.join(f'<li><div class="ui" aria-hidden="true">{ui}</div><h4>{h}</h4><p>{p}</p></li>' for ui,h,p in steps)+'</ol>'
 row=lambda a,b,c='':f'<span class="row {c}"><b>{a}</b><i>{b}</i></span>'
@@ -61,7 +65,7 @@ nav div{{display:flex;gap:26px;font-size:15px}} nav div a{{text-decoration:none;
 .hero{{padding:64px 0 88px}}
 h1{{font-size:clamp(38px,6.6vw,76px);font-weight:800;max-width:14ch}}
 .hero .lead{{color:#c3d6d1;font-size:19px;margin-top:22px}}
-.state{{display:inline-block;margin-top:26px;background:var(--sticker);color:var(--ink);font-weight:700;font-size:15px;padding:7px 13px;transform:rotate(-1.2deg)}}
+.soon{{margin-top:16px;color:#c3d6d1;font-size:15px}}
 #flow{{background:#dfe9e6}}
 .pick{{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 16px}}
 .pick button{{font:inherit;font-size:15px;font-weight:600;color:var(--deep);background:transparent;border:1.5px solid var(--deep);border-radius:6px;padding:8px 16px;cursor:pointer}}
@@ -100,7 +104,10 @@ h1{{font-size:clamp(38px,6.6vw,76px);font-weight:800;max-width:14ch}}
 .flow h4{{font-size:17px;margin-top:13px;line-height:1.25}} .flow p{{font-size:15px;line-height:1.45;color:var(--soft);margin-top:4px}}
 dl{{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}}
 dl div{{padding:22px 0;border-top:1px solid var(--line)}} dt{{font-weight:700;font-size:19px}} dd{{color:var(--soft);margin-top:4px}}
-.end{{background:var(--sticker);padding:64px 0}} .end p{{max-width:56ch;margin-top:12px}}
+.end{{background:var(--sticker);padding:64px 0}} .end p{{max-width:56ch;margin-top:12px}} .end .big{{font-size:19px}}
+.seats{{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:34px 0 22px}} .seats>div{{background:#fff;border-radius:10px;padding:30px;display:flex;flex-direction:column;align-items:flex-start}}
+.seats h3{{font-size:17px;letter-spacing:0;color:var(--soft)}} .seats strong{{font-size:32px;letter-spacing:-.02em;margin-top:6px}} .seats ul{{padding-left:20px;margin-top:14px}} .seats li{{margin-top:8px}} .seats .fit{{color:var(--soft);font-size:15px;margin:16px 0 22px}}
+.cta{{display:inline-block;margin-top:auto;background:var(--deep);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:7px}} .cta:hover{{background:#0b2824}} .hero .cta{{background:var(--sticker);color:var(--ink);margin:28px 0 0}} .hero .cta:hover{{background:#ffe07a}}
 footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 @media(max-width:940px){{
  .hint{{display:block}}
@@ -108,19 +115,20 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
  .flow li{{display:grid;grid-template-columns:minmax(0,190px) 1fr;column-gap:18px;align-content:center;grid-template-rows:auto 1fr}} .ui{{grid-row:1/3}} .flow h4{{margin-top:4px}}
  .flow li:not(:last-child):after{{content:"↓";right:auto;left:min(88px,20%);top:auto;bottom:-34px}}
  .stops li:not(:last-child):after{{content:"↓";right:auto;left:0;top:auto;bottom:-33px}}
- .two,dl{{grid-template-columns:1fr;gap:36px}} dl{{gap:0}} section{{padding:60px 0}} .hero{{padding:36px 0 60px}}
+ .two,dl,.seats{{grid-template-columns:1fr;gap:36px}} dl{{gap:0}} section{{padding:60px 0}} .hero{{padding:36px 0 60px}}
 }}
-@media(max-width:520px){{nav div{{gap:16px;font-size:14px}} nav div a:first-child{{display:none}} .flow li{{grid-template-columns:minmax(0,1fr);}} .ui{{grid-row:auto}} .flow h4{{margin-top:12px}}}}
+@media(max-width:520px){{nav div{{gap:16px;font-size:14px}} nav div a:first-child,nav div a:nth-child(3){{display:none}} .flow li{{grid-template-columns:minmax(0,1fr);}} .ui{{grid-row:auto}} .flow h4{{margin-top:12px}}}}
 @media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}} .map [data-r]{{transition:none}}}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w">
-<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a></div></nav>
+<nav aria-label="Main"><a class="logo" href="#">Surplus</a><div><a href="#problem">The problem</a><a href="#flow">How it works</a><a href="#uses">Use cases</a><a href="#seats">Book a seat</a></div></nav>
 <div class="hero">
 <h1>Sell it before it expires.</h1>
 <p class="lead">Surplus helps food suppliers find short-dated stock early, offer it to the right buyers, and donate what is left.</p>
-<p class="state">In development. First beta with US food suppliers in preparation.</p>
+<a class="cta" href="#seats">Book your seat</a>
+<p class="soon">In development. First beta with US food suppliers in preparation.</p>
 <div class="lot"><p>An example: how 200 cases of pasta sauce find a home</p>
 <ol class="stops">
 <li><small>35 days left</small><strong>200</strong><span class="bar"><i style="--v:100%"></i></span><span>cases in the warehouse</span></li>
@@ -157,7 +165,15 @@ footer{{padding:26px 0;font-size:14px;color:var(--soft)}}
 <li><b>An assistant that asks first</b><span>It suggests, and a person confirms before an offer goes out.</span></li>
 </ul></div></div></section>
 <section id="uses"><div class="w"><h2>When suppliers need it</h2><dl>{cases}</dl></div></section>
-<section class="end"><div class="w"><h2>Not open yet, but close</h2><p>We are getting ready for a small first beta with a few food suppliers in the US, starting with dry, packaged food.</p></div></section>
+<section class="end" id="seats"><div class="w"><h2>Book your seat in the first beta</h2>
+<p class="big">The product is still being built, so the first partners have a real say in it.</p>
+<div class="seats"><div><h3>For suppliers</h3><strong>Up to 3 seats</strong>
+<ul><li>We import your first stock list together with you</li><li>You tell us what is missing, and it shapes what we build next</li><li>You talk directly to the people who build it</li></ul>
+<p class="fit">For US suppliers of dry, packaged food.</p>{seat("Book a supplier seat")}</div>
+<div><h3>For buyers</h3><strong>Open list</strong>
+<ul><li>Tell us which food you buy, how much, and where</li><li>We write to you when lots like that become available</li><li>Joining the list doesn't oblige you to buy</li></ul>
+<p class="fit">For US retailers, wholesalers and discount stores.</p>{seat("Join the buyer list")}</div></div>
+<p>No payment now. We will contact you before anything starts.</p></div></section>
 </main>
 <footer><div class="w">Surplus is a working title.</div></footer>
 <script>
